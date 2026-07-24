@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Verify publication boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f LICENSE
+          test -f NOTICE
+          test -f COMMERCIAL-LICENSE.md
+          for private_path in .codebuddy workdoc 知识库 .env; do
+            if git ls-files --error-unmatch "$private_path" >/dev/null 2>&1 ||
+               git ls-files "$private_path/**" | grep -q .; then
+              echo "::error::Private path is tracked: $private_path"
+              exit 1
+            fi
+          done
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            cmake g++ libgtest-dev ninja-build python3 python3-numpy
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DCAVITY_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --parallel 2
+
+      - name: Run C++ tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run TE101 teaching smoke test
+        env:
+          PYTHONUTF8: "1"
+        run: python3 demo_te101.py

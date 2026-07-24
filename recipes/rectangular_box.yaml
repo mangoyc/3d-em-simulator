@@ -1,0 +1,11 @@
+# 长方体（矩形）腔体仿真 recipe
+# 几何: type=box, w(x) x h(y) x d(z)，单位米
+# 流程: geo -> mesh -> material -> discretize -> solve -> post -> verify
+#
+# mesh: 当 gmsh 缺失时，编排器自动回退到无依赖的参考 box 网格器。
+# 较密的网格保证 TE101 色散误差低于 0.1% 验收闸门。
+recipe:    { name: rectangular_box }
+geometry: { type: box, w: 0.03, h: 0.02, d: 0.04 }
+mesh:     { nx: 12, ny: 8, nz: 16 }
+solve:    { n_modes: 6 }
+verify:   { benchmark: TE101_rectangular, mode: TE101, a: 0.03, b: 0.02, d: 0.04, tol_pct: 0.1 }

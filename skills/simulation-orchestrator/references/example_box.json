@@ -1,0 +1,51 @@
+{
+  "name": "box_te101",
+  "steps": [
+    {
+      "skill": "geo",
+      "params": { "type": "box", "w": 0.03, "h": 0.02, "d": 0.04 },
+      "output_artifacts": ["geometry.brep", "geo_status.json"],
+      "timeout_s": 60
+    },
+    {
+      "skill": "mesh",
+      "params": { "brep_path": "geometry.brep", "nx": 3, "ny": 3, "nz": 3, "use_gmsh": true, "geo_w": 0.03, "geo_h": 0.02, "geo_d": 0.04 },
+      "output_artifacts": ["mesh.msh", "mesh_meta.json", "mesh_status.json"],
+      "timeout_s": 120
+    },
+    {
+      "skill": "material",
+      "params": {},
+      "output_artifacts": ["material.json", "material_status.json"],
+      "timeout_s": 30
+    },
+    {
+      "skill": "discretize",
+      "params": { "mesh_path": "mesh.msh", "material_path": "material.json" },
+      "output_artifacts": ["matrices.npz", "discretize_meta.json", "discretize_status.json"],
+      "timeout_s": 300
+    },
+    {
+      "skill": "solve",
+      "params": { "matrices_path": "matrices.npz", "ndof": 0, "n_modes": 6 },
+      "output_artifacts": ["modes.json", "solve_status.json"],
+      "timeout_s": 300
+    },
+    {
+      "skill": "post",
+      "params": { "modes_path": "modes.json", "mesh_path": "mesh.msh" },
+      "output_artifacts": ["field.vtk", "post_summary.json", "post_status.json"],
+      "timeout_s": 120
+    },
+    {
+      "skill": "verify",
+      "params": {
+        "post_summary_path": "post_summary.json",
+        "benchmark": { "name": "rectangular_te101", "mode": "TE101", "a": 0.03, "b": 0.02, "d": 0.04, "c": 299792458.0 },
+        "tol_pct": 0.1
+      },
+      "output_artifacts": ["verify_report.json", "verify_status.json"],
+      "timeout_s": 60
+    }
+  ]
+}

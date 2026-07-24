@@ -1,0 +1,5 @@
+{
+  "matrices_path": "matrices.npz",
+  "ndof": 36,
+  "n_modes": 6
+}

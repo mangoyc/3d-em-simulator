@@ -1,0 +1,11 @@
+{
+  "post_summary_path": "post_summary.json",
+  "benchmark": {
+    "name": "TE101_rectangular",
+    "mode": "TE101",
+    "a": 0.03,
+    "b": 0.02,
+    "d": 0.04
+  },
+  "tol_pct": 0.1
+}

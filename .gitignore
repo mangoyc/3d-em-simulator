@@ -1,0 +1,61 @@
+# build / generated
+build/
+out/
+*.user
+.vs/
+compile_commands.json
+
+# runtime artifacts
+work/
+*.msh
+!core/mesh_parse/test/sample_tet.msh
+*.vtk
+*.h5
+*.json.bak
+
+# dependencies (managed on dev machine)
+vcpkg/
+external/
+cavity-deps/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# IDE / tool private data
+.workbuddy/
+.kiro/
+
+# temp install logs
+_petsc_install.log
+_petsc_install.err
+
+# scratch / diagnostic temp files produced during development
+/_*
+work_*/
+workdoc/
+
+# runtime working dir created by CavityDesign (project name default "cavity")
+cavity_cavity/
+
+# large manual backup archives
+*.7z
+*.zip
+# alternate CMake build directories
+build-*/
+
+# test caches
+.pytest_cache/
+.hypothesis/
+
+# private research knowledge base (not for public distribution)
+知识库/
+
+# private development notes and assistant metadata
+.codebuddy/

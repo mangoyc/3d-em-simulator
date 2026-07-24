@@ -1,0 +1,15 @@
+{
+  "name": "verify",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Analytic benchmark verification with acceptance gate for cavity eigenmode accuracy",
+  "author": "cavity-team",
+  "tags": ["simulation", "verification", "benchmark", "analytic", "acceptance"],
+  "dependencies": [
+    {
+      "name": "post",
+      "version": ">=0.1.0"
+    }
+  ]
+}

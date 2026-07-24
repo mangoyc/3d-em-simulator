@@ -1,0 +1,15 @@
+{
+  "name": "post",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Post-processing - Q factors, field export to VTK and JSON summary",
+  "author": "cavity-team",
+  "tags": ["simulation", "postprocessing", "vtk", "Q-factor", "field"],
+  "dependencies": [
+    {"name": "solve", "version": ">=0.1.0"},
+    {"name": "discretize", "version": ">=0.1.0"},
+    {"name": "mesh", "version": ">=0.1.0"},
+    {"name": "material", "version": ">=0.1.0"}
+  ]
+}

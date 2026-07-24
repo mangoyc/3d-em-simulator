@@ -1,0 +1,18 @@
+# core/verify/CMakeLists.txt
+add_library(cavity_verify STATIC src/verify.cpp)
+target_include_directories(cavity_verify PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(cavity_verify PUBLIC cavity_post)
+
+option(CAVITY_BUILD_TESTS "Build verify gtest suite" ON)
+if(CAVITY_BUILD_TESTS)
+  find_package(GTest QUIET)
+  if(GTest_FOUND)
+    enable_testing()
+    add_executable(verify_tests test/test_verify.cpp)
+    target_link_libraries(verify_tests PRIVATE cavity_verify GTest::gtest_main)
+    add_test(NAME verify_tests COMMAND verify_tests)
+    message(STATUS "[cavity/verify] verify_tests built")
+  else()
+    message(STATUS "[cavity/verify] GTest not found -> skip tests (mock/spec only)")
+  endif()
+endif()

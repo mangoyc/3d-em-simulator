@@ -1,0 +1,12 @@
+{
+  "name": "solve",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Generalized eigenvalue solver for electromagnetic cavity resonant modes",
+  "author": "cavity-team",
+  "tags": ["simulation", "eigenvalue", "solver", "slepc", "fem"],
+  "dependencies": [
+    {"name": "discretize", "version": ">=0.1.0"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "material",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Material library builder for electromagnetic cavity simulation",
+  "author": "cavity-team",
+  "tags": ["simulation", "material", "fem", "electromagnetic", "permittivity"],
+  "dependencies": []
+}

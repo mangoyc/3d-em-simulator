@@ -1,0 +1,6 @@
+{
+  "msh_path": "mesh.msh",
+  "material_path": "material.json",
+  "pec_walls": true,
+  "region_id": 0
+}

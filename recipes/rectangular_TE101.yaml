@@ -1,0 +1,13 @@
+# Acceptance recipe (NFR1 gate): rectangular cavity TE101 error < 0.1%.
+# Drives the full pipeline: geo -> mesh -> material -> discretize
+# -> solve -> post -> verify.
+#
+# mesh: in production the `mesh` skill shells out to the gmsh CLI
+# (GPL boundary). When gmsh is absent the orchestrator falls back to
+# the dependency-free reference box mesher. A fine grid (below) keeps
+# the TE101 dispersion error under the 0.1% gate.
+recipe:    { name: rectangular_TE101 }
+geometry: { type: box, w: 0.03, h: 0.02, d: 0.04 }
+mesh:     { nx: 12, ny: 8, nz: 16 }
+solve:    { n_modes: 6 }
+verify:   { benchmark: TE101_rectangular, mode: TE101, a: 0.03, b: 0.02, d: 0.04, tol_pct: 0.1 }

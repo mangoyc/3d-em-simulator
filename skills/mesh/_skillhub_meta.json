@@ -1,0 +1,12 @@
+{
+  "name": "mesh",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Tetrahedral mesh generator - gmsh CLI with reference box fallback",
+  "author": "cavity-team",
+  "tags": ["simulation", "mesh", "fem", "gmsh", "tetrahedral"],
+  "dependencies": [
+    {"name": "geo", "version": ">=0.1.0"}
+  ]
+}

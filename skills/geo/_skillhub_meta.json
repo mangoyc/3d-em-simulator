@@ -1,0 +1,10 @@
+{
+  "name": "geo",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "3D cavity geometry builder - creates B-rep from parametric spec or STEP import",
+  "author": "cavity-team",
+  "tags": ["simulation", "geometry", "fem", "electromagnetic", "cad"],
+  "dependencies": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "interactive-visualization",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "Interactive 3D electromagnetic field visualization with Plotly/PyVista/trame backends",
+  "author": "cavity-team",
+  "tags": ["visualization", "plotly", "pyvista", "vtk", "trame", "electromagnetic"],
+  "dependencies": [
+    {"name": "post", "version": ">=0.1.0"},
+    {"name": "mesh", "version": ">=0.1.0"}
+  ]
+}

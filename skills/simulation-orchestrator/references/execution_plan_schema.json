@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Execution Plan",
+  "description": "Simulation Orchestrator Execution Plan schema - defines the ordered sequence of skill invocations with parameters and expected outputs.",
+  "type": "object",
+  "required": ["name", "steps"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Run identifier, used as work/<name>/ directory name",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9_\\-]+$"
+    },
+    "steps": {
+      "type": "array",
+      "description": "Ordered sequence of skill invocations (max 20 steps)",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["skill", "params"],
+        "properties": {
+          "skill": {
+            "type": "string",
+            "enum": ["geo", "mesh", "material", "discretize", "solve", "post", "verify"],
+            "description": "Name of the skill to invoke"
+          },
+          "params": {
+            "type": "object",
+            "description": "Skill-specific input parameters conforming to the skill's Input Contract schema"
+          },
+          "output_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Expected output file paths relative to run_dir"
+          },
+          "timeout_s": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 3600,
+            "default": 300,
+            "description": "Maximum execution time in seconds before the skill is terminated"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+{
+  "modes_path": "modes.json",
+  "msh_path": "mesh.msh",
+  "matrices_path": "matrices.npz",
+  "material_path": "material.json",
+  "ndof": 36
+}

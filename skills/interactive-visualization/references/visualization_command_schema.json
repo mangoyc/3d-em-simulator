@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "visualization_command.schema.json",
+  "title": "Visualization_Command",
+  "description": "由 LLM 编排器传入的结构化可视化指令，描述要执行的可视化操作类型及参数。",
+  "type": "object",
+  "required": [
+    "run_dir"
+  ],
+  "properties": {
+    "run_dir": {
+      "type": "string",
+      "description": "仿真运行目录路径，必须指向包含 mesh.msh 和 modes.json 的有效目录"
+    },
+    "backend": {
+      "type": "string",
+      "enum": [
+        "plotly",
+        "pyvista",
+        "trame"
+      ],
+      "default": "plotly",
+      "description": "可视化后端选择。plotly: 轻量 HTML 预览; pyvista: 高质量离线分析; trame: 全交互 Web 服务"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "preview",
+        "isosurface",
+        "slice",
+        "streamline",
+        "volume",
+        "export_vtu",
+        "start_server"
+      ],
+      "default": "preview",
+      "description": "可视化操作类型。preview: Plotly 预览; isosurface: 等值面; slice: 切片; streamline: 流线; volume: 体绘制; export_vtu: VTU 导出; start_server: 启动 trame 交互服务"
+    },
+    "mode": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^(TE|TM)\\d{3}$",
+          "description": "模式标签，如 TE101, TM010"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "description": "模式索引（0-based）"
+        }
+      ],
+      "description": "要可视化的模式标识符，可为标签字符串或整数索引"
+    },
+    "params": {
+      "type": "object",
+      "description": "操作特定参数",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "场名称，如 E_magnitude, Ex, Ey, Ez",
+          "enum": [
+            "E_magnitude",
+            "Ex",
+            "Ey",
+            "Ez"
+          ]
+        },
+        "values": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "description": "等值面具体值列表"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "description": "自动均匀分布的等值面数量"
+            }
+          ],
+          "description": "等值面值列表或自动生成的等值面数量"
+        },
+        "normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "切片平面法向量 [nx, ny, nz]"
+        },
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "切片平面原点 [x, y, z]"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535,
+          "default": 8080,
+          "description": "trame 服务监听端口"
+        },
+        "resolution": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "default": [
+            1920,
+            1080
+          ],
+          "description": "PNG 截图分辨率 [宽, 高]"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

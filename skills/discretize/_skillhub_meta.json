@@ -1,0 +1,13 @@
+{
+  "name": "discretize",
+  "version": "0.1.0",
+  "source": "local",
+  "installedAt": 1720000000000,
+  "description": "FEM matrix assembly using Nedelec edge elements for electromagnetic eigenproblems",
+  "author": "cavity-team",
+  "tags": ["simulation", "fem", "matrix", "nedelec", "assembly"],
+  "dependencies": [
+    {"name": "mesh", "version": ">=0.1.0"},
+    {"name": "material", "version": ">=0.1.0"}
+  ]
+}
