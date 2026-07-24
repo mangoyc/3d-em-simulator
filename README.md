@@ -1,6 +1,10 @@
-# 3D 腔体电磁仿真系统
+# AI-EM Simulator
+
+**AI 辅助的三维腔体电磁本征模仿真系统。**
 
 面向三维封闭腔体本征模分析的有限元仿真项目：以 C++17 为数值核心，提供 Python API、命令行编排、Nédélec 棱边元离散、外部 Gmsh 网格适配，以及 PETSc/SLEPc 生产求解后端的演进架构。
+
+项目中的 AI 层负责把自然语言需求转换为可审阅、可确认的仿真执行计划，并编排 `geometry → mesh → material → discretize → solve → post → verify` 流水线；Maxwell 方程、有限元离散和本征值求解仍由确定性数值算法完成。当 LLM 不可用时，可直接使用 Recipe YAML 或底层 Python/C++ 接口运行。
 
 > **项目状态：v0.1.0-alpha / 技术预览。** 当前最可信路径是矩形 PEC 真空腔参考计算与 TE101 解析验证。真实 OCCT STEP/BREP、大规模 SLEPc 端到端、多区域材料和工业级 Q 因子仍在工程化过程中。请勿将当前版本直接用于安全关键或认证设计。
 

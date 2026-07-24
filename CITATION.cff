@@ -1,9 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software in academic work, please cite it using this metadata."
-title: "3D Cavity Electromagnetic Simulation System"
+title: "AI-EM Simulator: AI-Assisted Electromagnetic Cavity Simulation"
 type: software
 authors:
   - family-names: "mango"
     email: "jackyang28@gmail.com"
 version: "0.1.0-alpha"
 license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - "AI-assisted simulation"
+  - "electromagnetics"
+  - "cavity eigenmode"
+  - "Maxwell equations"
+  - "finite element method"
+  - "Nedelec elements"
