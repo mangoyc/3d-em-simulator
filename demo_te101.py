@@ -404,7 +404,7 @@ def generate_report(modes: list, gate_pass: bool, total_time: float) -> str:
 def main() -> int:
     print()
     print("=" * 60)
-    print("  3D 腔体电磁仿真系统 — TE101 端到端演示")
+    print("  AI-EM Simulator — TE101 端到端演示")
     print("  (纯 Python 参考路径, 无需 C++ 编译)")
     print("=" * 60)
     print()
